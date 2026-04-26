@@ -1,6 +1,8 @@
 use crate::models::*;
 use axum::{Json, extract::Path, response::IntoResponse};
 
+mod handlers_inner;
+
 // ---- CRUD for Questions ----
 
 pub async fn create_question(Json(question): Json<Question>) -> impl IntoResponse {

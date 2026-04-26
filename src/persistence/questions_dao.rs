@@ -6,7 +6,7 @@ use crate::models::{DBError, Question, QuestionDetail, postgres_error_codes};
 #[async_trait]
 pub trait QuestionsDao {
     async fn create_question(&self, question: Question) -> Result<QuestionDetail, DBError>;
-    async fn delete_question(&self, question_uuid: String) -> Result<(), DBError>;
+    async fn delete_question(&self, question_id: String) -> Result<(), DBError>;
     async fn get_questions(
         &self,
         question_id: Option<String>,

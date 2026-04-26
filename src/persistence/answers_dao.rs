@@ -8,8 +8,8 @@ use crate::models::{Answer, AnswerDetail, DBError, postgres_error_codes};
 #[async_trait]
 pub trait AnswersDao {
     async fn create_answer(&self, answer: Answer) -> Result<AnswerDetail, DBError>;
-    async fn delete_answer(&self, answer_uuid: String) -> Result<(), DBError>;
-    async fn get_answers(&self, question_uuid: String) -> Result<Vec<AnswerDetail>, DBError>;
+    async fn delete_answer(&self, answer_id: String) -> Result<(), DBError>;
+    async fn get_answers(&self, question_id: String) -> Result<Vec<AnswerDetail>, DBError>;
 }
 
 pub struct AnswersDaoImpl {
