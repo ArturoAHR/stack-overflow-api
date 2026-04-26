@@ -49,7 +49,8 @@ async fn main() {
 
     let app = Router::new()
         .route("/question", post(create_question))
-        .route("/question/:question_id", get(read_questions))
+        .route("/question", get(read_questions))
+        .route("/question/:question_id", get(read_question))
         .route("/question/:question_id", delete(delete_question))
         .route("/question/:question_id/answer", post(create_answer))
         .route("/question/:question_id/answer", get(read_answers))

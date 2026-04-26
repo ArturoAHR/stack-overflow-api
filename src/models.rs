@@ -21,6 +21,11 @@ pub struct QuestionId {
 }
 
 #[derive(Serialize, Deserialize)]
+pub struct CreateAnswer {
+    pub content: String,
+}
+
+#[derive(Serialize, Deserialize)]
 pub struct Answer {
     pub question_id: String,
     pub content: String,
