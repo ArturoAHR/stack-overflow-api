@@ -1,7 +1,7 @@
 use async_trait::async_trait;
-use sqlx::{Error, PgPool, QueryBuilder, types::Uuid};
+use sqlx::{PgPool, types::Uuid};
 
-use crate::models::{DBError, Question, QuestionDetail, postgres_error_codes};
+use crate::models::{DBError, Question, QuestionDetail};
 
 #[async_trait]
 pub trait QuestionsDao {
