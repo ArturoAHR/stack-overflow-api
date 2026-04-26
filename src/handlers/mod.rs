@@ -39,9 +39,7 @@ pub async fn create_answer(
     })
 }
 
-pub async fn read_answers(
-    Path((question_id, answer_id)): Path<(String, Option<String>)>,
-) -> impl IntoResponse {
+pub async fn read_answers(Path(question_id): Path<String>) -> impl IntoResponse {
     Json(vec![AnswerDetail {
         id: "answer_uuid".to_owned(),
         question_id: "question_uuid".to_owned(),

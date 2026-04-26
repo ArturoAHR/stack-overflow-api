@@ -1,6 +1,6 @@
 // TODO: import log, pretty_env_logger, dotenv, and PgPoolOptions
 
-use std::{env, net::SocketAddr};
+use std::env;
 
 use axum::{
     Router,
@@ -9,9 +9,9 @@ use axum::{
 
 mod handlers;
 mod models;
+mod persistence;
 
 use handlers::*;
-use log::info;
 use sqlx::postgres::PgPoolOptions;
 
 #[tokio::main]
@@ -28,14 +28,6 @@ async fn main() {
         .await
         .expect("Couldn't connect to the database.");
 
-    let records = sqlx::query("SELECT * FROM questions;")
-        .execute(&pool)
-        .await
-        .unwrap();
-
-    info!("********* Question Records *********");
-    info!("{:?}", &records);
-
     let app = Router::new()
         .route("/question", post(|body| create_question(body)))
         .route("/question/:question_id", get(|path| read_questions(path)))
@@ -48,7 +40,7 @@ async fn main() {
             post(|path, body| create_answer(path, body)),
         )
         .route(
-            "/question/:question_id/answer/:answer_id",
+            "/question/:question_id/answer",
             get(|path| read_answers(path)),
         )
         .route("/answer/:answer_id", delete(|path| delete_answer(path)));
